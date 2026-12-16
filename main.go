@@ -3,13 +3,13 @@ package main
 import (
 	"database/sql"
 	"embed"
+	"fmt"
 	"io"
 	"log"
 	"net/http"
 	"os"
 	"strconv"
 	"strings"
-	"fmt"
 	"time"
 
 	"github.com/go-chi/chi"
@@ -92,14 +92,14 @@ func main() {
 	v1Router.Get("/healthz", handlerReadiness)
 
 	router.Mount("/v1", v1Router)
-	
+
 	portNum, err := strconv.Atoi(strings.TrimSpace(port))
 	if err != nil || portNum < 1 || portNum > 65535 {
 		log.Fatalf("invalid port: %d", portNum)
 	}
 	srv := &http.Server{
-		Addr:    fmt.Sprintf(":%d", portNum),
-		Handler: router,
+		Addr:              fmt.Sprintf(":%d", portNum),
+		Handler:           router,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 
