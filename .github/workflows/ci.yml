@@ -1,3 +1,5 @@
+![CI Badge](https://github.com/lusflaweto/learn-cicd-starter/actions/workflows/ci.yml/badge.svg)
+
 name: ci
 
 on:
