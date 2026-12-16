@@ -28,7 +28,7 @@ func TestGetAPIKey(t *testing.T) {
 			// http.Header의 실제 타입은 map[string][]string이라 이렇게 map literal로 만들 수 있다.
 			// 값이 []string인 이유: HTTP에서는 같은 이름의 헤더가 여러 번 올 수 있기 때문이다.
 			headers: http.Header{"Authorization": []string{"ApiKey my-secret-key"}},
-			wantKey: "my-secret-",
+			wantKey: "my-secret-key",
 			// wantErrMsg를 생략하면 zero value인 ""가 들어간다. 즉 에러가 없어야 한다.
 		},
 		{
