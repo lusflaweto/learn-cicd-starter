@@ -25,8 +25,9 @@ jobs:
           go-version: "1.27.1"
 
       - name: Install Goose
-        run: go install github.com/pressly/goose/v3/cmd/goose@latest
-          | goose -version
+        run: |
+          go install github.com/pressly/goose/v3/cmd/goose@latest
+          goose -version
 
       - name: Build the app
         run: ./scripts/buildprod.sh
